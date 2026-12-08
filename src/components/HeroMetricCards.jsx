@@ -1,5 +1,42 @@
 import { instituicoes } from '../constants/home-links';
 
+// Rótulos de exibição das coleções conhecidas; as demais usam o nome da API
+const ROTULOS_COLECOES = {
+  simcc: 'Instituições parceiras',
+  fomento: 'Bolsistas FAPESB',
+};
+
+function TooltipPesquisadores({ colecoes }) {
+  const itens = colecoes?.items?.filter((item) => item.count > 0) ?? [];
+
+  if (itens.length === 0) {
+    return 'Profissionais com base no currículo Lattes vinculado.';
+  }
+
+  const overlap = colecoes.overlap ?? 0;
+
+  return (
+    <div className="text-left">
+      <p className="mb-1.5 text-slate-300">Pesquisadores por origem do cadastro:</p>
+      <ul className="flex flex-col gap-1">
+        {itens.map((item) => (
+          <li key={item.value} className="flex justify-between gap-3">
+            <span>{ROTULOS_COLECOES[item.value] ?? item.label}</span>
+            <span className="font-bold tabular-nums">{item.count.toLocaleString('pt-BR')}</span>
+          </li>
+        ))}
+      </ul>
+      {overlap > 0 && (
+        <p className="mt-2 pt-2 border-t border-white/15 text-slate-300 leading-snug">
+          <span className="font-bold text-white tabular-nums">{overlap.toLocaleString('pt-BR')}</span>{' '}
+          {overlap === 1 ? 'está' : 'estão'} em mais de um grupo e{' '}
+          {overlap === 1 ? 'entra' : 'entram'} uma só vez no total, por isso a soma passa dele.
+        </p>
+      )}
+    </div>
+  );
+}
+
 export function HeroMetricCards({ data, loading = false }) {
   // Skeleton quando carregando
   if (loading || !data) {
@@ -63,8 +100,8 @@ export function HeroMetricCards({ data, loading = false }) {
           <p className="text-xs text-slate-500 font-bold text-center leading-tight">Pesquisadores <br />Ativos</p>
           <span className="material-symbols-outlined text-[14px] text-slate-400 group-hover:text-blue-600 transition-colors">info</span>
 
-          <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none w-[200px] bg-slate-800 text-white text-xs rounded-lg py-2 px-3 text-center z-50 shadow-lg font-normal">
-            Profissionais com base no currículo Lattes vinculado.
+          <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none w-[250px] bg-slate-800 text-white text-xs rounded-lg py-2 px-3 text-center z-50 shadow-lg font-normal">
+            <TooltipPesquisadores colecoes={data.colecoes} />
             <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-slate-800"></div>
           </div>
         </div>

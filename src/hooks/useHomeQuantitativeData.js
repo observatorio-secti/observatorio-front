@@ -3,7 +3,7 @@ import { getHomeQuantitativeData } from '../services/homeService';
 
 // Tempo de cache: 1 semana (7 dias) em milissegundos
 const UMA_SEMANA = 7 * 24 * 60 * 60 * 1000;
-const CACHE_KEY = '@simcc:quantData:v2';
+const CACHE_KEY = '@simcc:quantData:v3';
 
 /**
  * 1. FUNÇÃO SÍNCRONA: Lê o localStorage imediatamente (Tira o delay da tela)
@@ -34,6 +34,10 @@ const getCachedData = () => {
  */
 const fetchWithLocalStorageCache = async () => {
   const newData = await getHomeQuantitativeData();
+
+  // Sem a faceta de coleções (API antiga ou falha pontual), não guarda no
+  // localStorage: senão o tooltip ficaria uma semana sem o detalhamento.
+  if (!newData.colecoes) return newData;
 
   try {
     // Salva a nova resposta no localStorage com a hora exata
