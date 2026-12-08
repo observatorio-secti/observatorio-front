@@ -11,7 +11,7 @@ Aplicação web principal (SPA) do **Observatório de Ciência, Tecnologia e Ino
 - **React 19** + **Vite 8** + **React Router DOM 7**
 - **Tailwind CSS 3** para estilização baseada nos tokens do [`DESIGN.md`](DESIGN.md)
 - **TanStack React Query 5** + **Axios** para consumo de APIs, cache e sincronização de estado assíncrono
-- **Highcharts** (`highcharts-react-official`) e **React Wordcloud** para visualizações de dados e indicadores científicos
+- **Highcharts** (`highcharts-react-official`) para visualizações de dados e indicadores científicos; a nuvem de palavras é um SVG próprio (`src/components/ui/termCloudLayout.js`, portado do `simcc-front`), sem biblioteca
 - **Lucide React** para iconografia
 
 ---
@@ -72,6 +72,8 @@ npm run build
 # Ou exportar via Docker
 docker build --output dist .
 ```
+
+O `Dockerfile` instala as dependências com `npm ci`, sem `--legacy-peer-deps`: não há mais conflito de peer dependencies com o React 19.
 
 ---
 
