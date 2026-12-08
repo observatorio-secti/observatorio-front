@@ -65,7 +65,7 @@ export function HeroMetricCards({ data, loading = false }) {
   return (
     <div className="flex flex-col sm:flex-row gap-4 w-full justify-center lg:justify-end mt-8 lg:mt-0">
       {/* Card 1: Instituições */}
-      <div className="bg-white/90 backdrop-blur-md border border-blue-50 p-6 rounded-[20px] flex flex-col items-center justify-center min-w-[190px] flex-1 sm:flex-none shadow-2xl shadow-blue-900/5 transition-transform duration-300 hover:scale-105 hover:border-blue-200">
+      <div className="relative hover:z-10 focus-within:z-10 bg-white/90 backdrop-blur-md border border-blue-50 p-6 rounded-[20px] flex flex-col items-center justify-center min-w-[190px] flex-1 sm:flex-none shadow-2xl shadow-blue-900/5 transition-transform duration-300 hover:scale-105 hover:border-blue-200">
         <span className="material-symbols-outlined text-[36px] mb-2 text-blue-600">account_balance</span>
         <h4 className="text-3xl font-extrabold mb-3 text-[#0f4c64]">{instituicoes.length}</h4>
 
@@ -92,7 +92,7 @@ export function HeroMetricCards({ data, loading = false }) {
       </div>
 
       {/* Card 2 (MEIO): Pesquisadores Ativos */}
-      <div className="bg-white/90 backdrop-blur-md border border-blue-50 p-6 rounded-[20px] flex flex-col items-center justify-center min-w-[190px] flex-1 sm:flex-none shadow-2xl shadow-blue-900/5 transition-transform duration-300 hover:scale-105 hover:border-blue-200">
+      <div className="relative hover:z-10 focus-within:z-10 bg-white/90 backdrop-blur-md border border-blue-50 p-6 rounded-[20px] flex flex-col items-center justify-center min-w-[190px] flex-1 sm:flex-none shadow-2xl shadow-blue-900/5 transition-transform duration-300 hover:scale-105 hover:border-blue-200">
         <span className="material-symbols-outlined text-[36px] mb-2 text-blue-600">person_search</span>
         <h4 className="text-3xl font-extrabold mb-1 text-[#0f4c64]">{totalPesquisadores.toLocaleString('pt-BR')}</h4>
 
@@ -108,7 +108,7 @@ export function HeroMetricCards({ data, loading = false }) {
       </div>
 
       {/* Card 3: Produções Cadastradas */}
-      <div className="bg-white/90 backdrop-blur-md border border-blue-50 p-6 rounded-[20px] flex flex-col items-center justify-center min-w-[190px] flex-1 sm:flex-none shadow-2xl shadow-blue-900/5 transition-transform duration-300 hover:scale-105 hover:border-blue-200">
+      <div className="relative hover:z-10 focus-within:z-10 bg-white/90 backdrop-blur-md border border-blue-50 p-6 rounded-[20px] flex flex-col items-center justify-center min-w-[190px] flex-1 sm:flex-none shadow-2xl shadow-blue-900/5 transition-transform duration-300 hover:scale-105 hover:border-blue-200">
         <span className="material-symbols-outlined text-[36px] mb-2 text-blue-600">science</span>
         <h4 className="text-3xl font-extrabold mb-1 text-[#0f4c64]">{totalProducoes.toLocaleString('pt-BR')}</h4>
 
