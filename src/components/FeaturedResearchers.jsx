@@ -104,8 +104,8 @@ export default function FeaturedResearchers({
                   const badgeColor = isDT ? 'bg-orange-500' : 'bg-blue-600';
                   const areas = researcher.area ? researcher.area.split(';').slice(0, 2) : [];
 
-                  const lattesId = researcher.lattes_id || researcher.id;
-                  const profileUrl = `https://observatoriocti.secti.ba.gov.br/researcher?lattes_id=${lattesId}`;
+                  // Perfil no SIMCC novo: a rota usa o UUID do pesquisador, não o Lattes ID
+                  const profileUrl = `https://observatoriocti.secti.ba.gov.br/simcc/pesquisadores/${researcher.id}`;
 
                   return (
                     <a
