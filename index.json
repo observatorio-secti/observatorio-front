@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-16T05:51:24.930Z",
+  "atualizado_em": "2026-12-19T16:54:50.960Z",
   "snapshots": [
     {
       "arquivo": "2026-11-16T22-53-49-567Z.json",
@@ -94,6 +94,12 @@
     {
       "arquivo": "2026-12-16T05-51-24-930Z.json",
       "coletado_em": "2026-12-16T05:51:24.930Z",
+      "em_andamento": [],
+      "instituicoes": 12
+    },
+    {
+      "arquivo": "2026-12-19T16-54-50-960Z.json",
+      "coletado_em": "2026-12-19T16:54:50.960Z",
       "em_andamento": [],
       "instituicoes": 12
     }
